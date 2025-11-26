@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/guardarPelicula}" th:object="${pelicula}" method="post">
+    <label> Título de la pelicula</label>
+    <input type="text" th:field="*{titulo}" required>
+    <label>Género de la película</label>
+    <input type="text" th:field="*{genero}" required>
+    <label>Año de la película</label>
+    <input type="number" th:field="*{year}" required>
+    <label>Director</label>
+    <select name="directorNombre" required>
+        <option value="" disabled selected>Seleccione un director</option>
+        <option th:each="director : ${directores}"
+                th:value="${director.nombre}"
+                th:text="${director.nombre + ' ' + director.apellidos}">
+        </option>
+    </select>
+    <button type="submit">Guardar</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<table border="1">
+    <tr>
+        <th>TITULO</th>
+        <th>GENERO</th>
+        <th>AÑO</th>
+        <th>DIRECTOR</th>
+    </tr>
+    <tr th:each="pelicula : ${peliculas}">
+        <td th:text="${pelicula.titulo}"></td>
+        <td th:text="${pelicula.genero}"></td>
+        <td th:text="${pelicula.year}"></td>
+        <td th:text="${pelicula.director.nombre + ' ' + pelicula.director.apellidos}"></td>
+        <td>
+            <form th:action="@{/updatePelicula/{titulo}(titulo = ${pelicula.titulo})}" method="post">
+
+                <input type="text" name="tituloNuevo" placeholder="Nuevo titulo" required>
+                <input type="text" name="genero" placeholder="Nuevo genero" required>
+                <input type="number" name="year" placeholder="Nuevo año" required>
+                <select name="directorNombre" required>
+                    <option value="" disabled selected>Seleccione un director</option>
+                    <option th:each="director : ${directores}"
+                            th:value="${director.nombre}"
+                            th:text="${director.nombre + ' ' + director.apellidos}">
+                    </option>
+                </select>
+
+                <button type="submit">Actualizar</button>
+            </form>
+        </td>
+        <td>
+            <form th:action="@{/deletePelicula/{titulo}(titulo=${pelicula.titulo})}" method="post">
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

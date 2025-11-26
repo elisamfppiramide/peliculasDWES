@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<table border="1">
+    <tr>
+        <th>NOMBRE</th>
+        <th>APELLIDOS</th>
+        <th>ACTUALIZAR</th>
+        <th>ELIMINAR</th>
+    </tr>
+    <tr th:each="director : ${directores}">
+        <td th:text="${director.nombre}"></td>
+        <td th:text="${director.apellidos}"></td>
+        <td>
+            <form th:action="@{/updateDirector/{nombre}(nombre=${director.nombre})}" method="post">
+
+                <input type="text" name="nombre" placeholder="Nuevo nombre" required>
+                <input type="text" name="apellidos" placeholder="Nuevo apellido" required>
+                <button type="submit">Actualizar</button>
+            </form>
+        </td>
+        <td>
+            <form th:action="@{/deleteDirector/{nombre}(nombre=${director.nombre})}" method="post">
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+    <a th:href="@{/addDirector}"> Añadir director </a>
+</body>
+</html>
